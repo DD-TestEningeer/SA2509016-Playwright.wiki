@@ -213,4 +213,176 @@ npx playwright test
 
 ---
 
+## 14. Playwright Test Runner Basics
+
+Playwright comes with an in-built test runner that provides structure, reporting, and parallel execution.
+
+### Key Features
+- Built-in assertions
+- Parallel execution
+- Automatic waiting
+- HTML reports
+- Screenshot and video support
+
+---
+
+## 15. Test File Naming Convention
+
+Playwright identifies test files using:
+- `.spec.js`
+- `.test.js`
+
+Example:
+```
+
+login.spec.js
+dashboard.test.js
+
+````
+
+---
+
+## 16. Writing Multiple Test Cases
+
+Multiple test cases can be written in a single file.
+
+```javascript
+import { test, expect } from '@playwright/test';
+
+test('Test Case 1', async ({ page }) => {
+  await page.goto('https://example.com');
+});
+
+test('Test Case 2', async ({ page }) => {
+  await page.goto('https://example.com/login');
+});
+````
+
+---
+
+## 17. Playwright Locators
+
+Locators are used to identify elements on a web page.
+
+### Common Locator Types
+
+* Text
+* CSS selector
+* XPath
+* Role-based
+* Test ID
+
+---
+
+## 18. Locator Examples
+
+```javascript
+await page.locator('#username').fill('admin');
+await page.locator('.login-btn').click();
+await page.locator('text=Login').click();
+```
+
+---
+
+## 19. Recommended Locator Strategy
+
+Best practices for stable tests:
+
+1. `getByRole`
+2. `getByTestId`
+3. `getByText`
+4. CSS selectors
+5. XPath (last option)
+
+Example:
+
+```javascript
+await page.getByRole('button', { name: 'Login' }).click();
+```
+
+---
+
+## 20. Performing User Actions
+
+Playwright supports all common user actions.
+
+### Common Actions
+
+```javascript
+await page.click('#submit');
+await page.fill('#email', 'test@example.com');
+await page.type('#password', 'password123');
+await page.check('#rememberMe');
+await page.selectOption('#country', 'India');
+```
+
+---
+
+## 21. Handling Keyboard and Mouse Actions
+
+```javascript
+await page.keyboard.press('Enter');
+await page.mouse.move(100, 200);
+await page.mouse.click(100, 200);
+```
+
+---
+
+## 22. Assertions in Playwright
+
+Assertions are used to validate expected behavior.
+
+### Common Assertions
+
+```javascript
+await expect(page).toHaveURL(/dashboard/);
+await expect(page.locator('#logout')).toBeVisible();
+await expect(page.locator('.error')).toHaveText('Invalid credentials');
+```
+
+---
+
+## 23. Auto-Waiting in Playwright
+
+Playwright automatically waits for:
+
+* Elements to be visible
+* Elements to be enabled
+* Navigation to complete
+
+This reduces flaky tests and removes the need for explicit waits in most cases.
+
+---
+
+## 24. Handling Waits Explicitly
+
+When required, explicit waits can be used.
+
+```javascript
+await page.waitForTimeout(3000);
+await page.waitForSelector('#profile');
+```
+
+---
+
+## 25. Test Hooks
+
+Hooks are used for setup and cleanup activities.
+
+### Available Hooks
+
+* `beforeAll`
+* `beforeEach`
+* `afterEach`
+* `afterAll`
+
+```javascript
+test.beforeEach(async ({ page }) => {
+  await page.goto('https://example.com');
+});
+```
+
+---
+
+
 
