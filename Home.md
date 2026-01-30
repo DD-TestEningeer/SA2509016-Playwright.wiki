@@ -230,13 +230,12 @@ Playwright comes with an in-built test runner that provides structure, reporting
 
 Playwright identifies test files using:
 - `.spec.js`
-- `.test.js`
 
 Example:
 ```
 
 login.spec.js
-dashboard.test.js
+
 
 ````
 
